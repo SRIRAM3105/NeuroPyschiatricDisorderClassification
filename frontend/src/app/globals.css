@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%; /* slate-50 */
+    --foreground: 222 47% 11%; /* slate-950 */
+    
+    --primary: 221 83% 53%; /* blue-600 */
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96%; /* slate-100 */
+    --secondary-foreground: 222 47% 11%;
+
+    --destructive: 0 84% 60%; /* red-600 */
+    --destructive-foreground: 210 40% 98%;
+    
+    --border: 214 32% 91%; /* slate-200 */
+    --radius: 0.75rem;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-950 antialiased selection:bg-blue-100 selection:text-blue-900;
+  }
+}
+
+@layer components {
+  /* Custom Glassmorphism for the 3D Brain Container */
+  .glass-panel {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-xl shadow-slate-200/50;
+  }
+
+  /* Data Table Row Hover Effect */
+  .data-row {
+    @apply transition-all duration-200 hover:bg-blue-50/50 hover:shadow-inner;
+  }
+}
+
+@layer utilities {
+  /* Subtle Pulse for the "System Online" indicator */
+  .animate-status-pulse {
+    animation: status-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes status-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  /* Shimmer effect for the Processing Stepper */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.4) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+}
+
+/* Scrollbar Styling for a cleaner look in the Metadata Panel */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 rounded-full hover:bg-slate-300 transition-colors;
+}
